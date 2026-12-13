@@ -10,7 +10,7 @@ async function getAllFiles(dirPath) {
     .filter(entry => entry.isFile())
     .map(entry => join(entry.parentPath || entry.path, entry.name));
 }
-const images = await getAllFiles('glowing-broccoli./resources');
+const images = await getAllFiles('./resources');
 console.log(images);
 //random image
 function showRandomImage() {
