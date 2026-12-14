@@ -10,13 +10,18 @@ async function getAllFiles(dirPath) {
     .filter(entry => entry.isFile())
     .map(entry => join(entry.parentPath || entry.path, entry.name));
 }
-const images = await getAllFiles('./resources');
-console.log(images);
-//random image
+const images = [
+  'resources/AI-generated-landscapejpg',
+  'resources/image 4.webp',
+  'resources/images (1).jpg',
+  'resources/images.jpeg'
+];
+
 function showRandomImage() {
   const imgElement = document.getElementById('randomImage');
   const randomIndex = Math.floor(Math.random() * images.length);
   imgElement.src = images[randomIndex];
 }
 
+// Display an image immediately on page load
 showRandomImage();
