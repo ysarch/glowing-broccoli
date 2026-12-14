@@ -1,14 +1,14 @@
 //make array of all images
 
-import { readdir } from 'node:fs/promises';
-import { join } from 'node:path';
+//import { readdir } from 'node:fs/promises';
+//import { join } from 'node:path';
 
-async function getAllFiles(dirPath) {
-  const entries = await readdir(dirPath, { recursive: true, withFileTypes: true });
+//async function getAllFiles(dirPath) {
+//  const entries = await readdir(dirPath, { recursive: true, withFileTypes: true });
   
-  return entries
-    .filter(entry => entry.isFile())
-    .map(entry => join(entry.parentPath || entry.path, entry.name));
+//  return entries
+//    .filter(entry => entry.isFile())
+//    .map(entry => join(entry.parentPath || entry.path, entry.name));
 }
 const images = [
   'resources/AI-generated-landscapejpg',
