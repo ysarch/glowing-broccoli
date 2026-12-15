@@ -11,10 +11,10 @@
 //    .map(entry => join(entry.parentPath || entry.path, entry.name));
 //}
 const images = [
-  'resources/AI-generated-landscapejpg',
-  'resources/image 4.webp',
-  'resources/images (1).jpg',
-  'resources/images.jpeg'
+  './resources/AI-generated-landscapejpg',
+  './resources/image 4.webp',
+  './resources/images (1).jpg',
+  './resources/images.jpeg'
 ];
 
 function showRandomImage() {
