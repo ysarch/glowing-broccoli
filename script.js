@@ -11,7 +11,7 @@
 //    .map(entry => join(entry.parentPath || entry.path, entry.name));
 //}
 const images = [
-  './resources/AI-generated-landscapejpg',
+  './resources/AI-generated-landscape.jpg',
   './resources/image 4.webp',
   './resources/images (1).jpg',
   './resources/images.jpeg'
