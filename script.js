@@ -29,5 +29,7 @@ function showRandomImage() {
 window.addEventListener("load", () => {
   console.log("Calling showRandomImage")
   showRandomImage();
+  document.forms['sheet-form'].elements['rowTest4'].value = document.getElementById("randomIndex");
+  console.log("Attempt but I don't know how to use JS")
 });
                         
