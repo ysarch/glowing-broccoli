@@ -13,6 +13,16 @@
 
   <main>
     <script src="script.js"></script>
+
+    <form 
+  method="POST" 
+  action="https://script.google.com/macros/s/AKfycbyziyBS1eUDJm0OZZPFiD96t_ql8I8vsNjY7tiNe_4L/dev"
+>
+  <input name="Email" type="email" placeholder="Email" required>
+  <input name="Name" type="text" placeholder="Name" required>
+  <button type="submit">Send</button>
+</form>
+    
     <img id="randomImage" alt="Description of the image" width="400">
    <form id="responsePlusImageIdForm">
       <label for="userResponse">What does this image depict?</label><br>
@@ -26,24 +36,7 @@
     <p id="status"></p>
 
 <script>
-  const scriptURL = 'https://script.google.com/macros/s/AKfycbxjLT7efc58_n8J0nsav62UA42tlNXmPfDRtqVxg0g2qkjnACDGISwowCH8qKiuNJGBfw/exec';
-  const form = document.getElementById('responsePlusImageIdForm');
-  const status = document.getElementById('status');
-
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    status.textContent = 'Submitting...';
-
-    fetch(scriptURL, { method: 'POST', body: new FormData(form) })
-      .then(response => {
-        status.textContent = 'Form submitted successfully!';
-        form.reset();
-      })
-      .catch(error => {
-        status.textContent = 'Error submitting form.';
-        console.error('Error!', error.message);
-      });
-  });
+  
 </script>
     
   </main>
