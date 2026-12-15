@@ -14,14 +14,28 @@
   <main>
     <script src="script.js"></script>
 
-    <form 
-  method="POST" 
-  action="https://script.google.com/macros/s/AKfycbyziyBS1eUDJm0OZZPFiD96t_ql8I8vsNjY7tiNe_4L/dev"
->
+    <form >
   <input name="Email" type="email" placeholder="Email" required>
   <input name="Name" type="text" placeholder="Name" required>
   <button type="submit">Send</button>
 </form>
+<script>
+window.addEventListener("load", function() {
+  const form = document.getElementById('my-form');
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    const data = new FormData(form);
+    const action = e.target.action;
+    fetch(action, {
+      method: 'POST',
+      body: data,
+    })
+    .then(() => {
+      alert("Success!");
+    })
+  });
+});
+</script>
     
     <img id="randomImage" alt="Description of the image" width="400">
    <form id="responsePlusImageIdForm">
