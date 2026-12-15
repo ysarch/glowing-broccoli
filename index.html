@@ -14,13 +14,43 @@
   <main>
     <script src="script.js"></script>
     <img id="randomImage" alt="Description of the image" width="400">
-   <form id="responsePlusImageId">
+   <form id="responsePlusImageIdForm">
       <label for="userResponse">What does this image depict?</label><br>
       <input type="text" id="userResponse" name="userResponse"><br>
       <!--<label for="imageTracking">?</label><br>
       <input type="text" id="imageTracking" name="imageTracking"><br>-->
       <input type="submit" value="Submit">
     </form>
+    <p id="status"></p>
+<!-- connection to airtable via webhook-->
+    <script>
+      const form = document.getElementById('responsePlusImageIdForm');
+      const status = document.getElementById('status');
+      const WEBHOOK_URL = 'https://hooks.airtable.com/workflows/v1/genericWebhook/app2B0xhNTyxJ2FZa/wfldbI2ZxOG93PYEp/wtrgg3ff2IK8h1Xyk';
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData.entries());
+
+        try {
+          const response = await fetch(WEBHOOK_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+          });
+
+          if (response.ok) {
+            status.textContent = 'Submitted successfully!';
+            form.reset();
+          } else {
+            status.textContent = 'Submission failed.';
+          }
+        } catch (error) {
+          status.textContent = 'Error connecting to server.';
+        }
+      });
+    </script>
     
   </main>
 
