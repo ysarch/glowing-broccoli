@@ -9,7 +9,7 @@
 //  return entries
 //    .filter(entry => entry.isFile())
 //    .map(entry => join(entry.parentPath || entry.path, entry.name));
-}
+//}
 const images = [
   'resources/AI-generated-landscapejpg',
   'resources/image 4.webp',
@@ -24,4 +24,10 @@ function showRandomImage() {
 }
 
 // Display an image immediately on page load
-showRandomImage();
+//showRandomImage();
+
+window.addEventListener("load", () => {
+  console.log("Calling showRandomImage")
+  showRandomImage();
+});
+                        
