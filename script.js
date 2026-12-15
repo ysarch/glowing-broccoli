@@ -13,7 +13,7 @@
 const images = [
   './resources/AI-generated-landscape.jpg',
   './resources/image 4.webp',
-  './resources/images (1).jpg',
+  './resources/images (1).jpeg',
   './resources/images.jpeg'
 ];
 
