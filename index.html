@@ -22,35 +22,29 @@
       <input type="submit" value="Submit">
     </form>
     <p id="status"></p>
-<!-- connection to airtable via webhook-->
-    <script>
-      const form = document.getElementById('responsePlusImageIdForm');
-      const status = document.getElementById('status');
-      const WEBHOOK_URL = 'https://hooks.airtable.com/workflows/v1/genericWebhook/app2B0xhNTyxJ2FZa/wfldbI2ZxOG93PYEp/wtrgg3ff2IK8h1Xyk';
+<!-- connection to sheets via webhook-->
+    <p id="status"></p>
 
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const formData = new FormData(form);
-        const data = Object.fromEntries(formData.entries());
+<script>
+  const scriptURL = 'https://script.google.com/macros/s/AKfycbxjLT7efc58_n8J0nsav62UA42tlNXmPfDRtqVxg0g2qkjnACDGISwowCH8qKiuNJGBfw/exec';
+  const form = document.getElementById('responsePlusImageIdForm');
+  const status = document.getElementById('status');
 
-        try {
-          const response = await remoteFetchAsync(WEBHOOK_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(data)
-          });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    status.textContent = 'Submitting...';
 
-          if (response.ok) {
-            status.textContent = 'Submitted successfully!';
-            form.reset();
-          } else {
-            status.textContent = 'Submission failed.';
-          }
-        } catch (error) {
-          status.textContent = 'Error connecting to server.';
-        }
+    fetch(scriptURL, { method: 'POST', body: new FormData(form) })
+      .then(response => {
+        status.textContent = 'Form submitted successfully!';
+        form.reset();
+      })
+      .catch(error => {
+        status.textContent = 'Error submitting form.';
+        console.error('Error!', error.message);
       });
-    </script>
+  });
+</script>
     
   </main>
 
