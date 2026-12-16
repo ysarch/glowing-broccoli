@@ -30,6 +30,7 @@
   </form>
   <script>
     document.getElementById(testForm).addEventListener('submit', event => {
+      event.preventDefault();
       setTimeout(() => {const formData = new formData(testForm)
       document.getElementById("result").textContent = formData;
     }, 10
