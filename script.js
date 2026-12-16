@@ -30,6 +30,3 @@ window.addEventListener("load", () => {
   console.log("Calling showRandomImage")
   showRandomImage();
 });
-                        
-const field = document.getElementById('rowTest4');
-field.value = randomIndex

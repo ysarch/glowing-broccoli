@@ -18,7 +18,7 @@
   <!-- 'name' attributes MUST match your Google Sheet Row 1 headers -->
     <input type="text" name="Name" placeholder="Your Name" required>
     <input type="email" name="Email" placeholder="Your Email" required>
-    <input type="hidden" name="rowTest4">
+    <input type="hidden" name="rowTest4" id="rowTest4" value="Initial Value">
     <textarea name="Message" placeholder="Your Message"></textarea>
     <button type="submit">Send</button>
   </form>
@@ -26,6 +26,10 @@
   <p id="status"></p>
 
 <script>
+  const imageId = images[randomIndex];
+  const inputId = document.getElementById('rowTest4');
+  inputId.value = 'imageId';
+
   const scriptURL = 'https://script.google.com/macros/s/AKfycbx_4z5_WG3QxdN9oeYkho9Se5411GigdsrwGG-z83C19d4W6foOHWjSzvIZnZMh39W39A/exec';
   const form = document.getElementById('sheet-form');
   const status = document.getElementById('status');
