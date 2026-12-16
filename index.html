@@ -23,24 +23,6 @@
     <button type="submit">Send</button>
   </form>
 
-  <form id="testForm"">
-    <input type="text" name="Message1" id="Message1">
-    <!--
-    <input type="hidden" name="testHidden" id="testHidden" value="Fje">
-    -->
-    <button type="submit">submit</button>
-  </form>
-  <script>
-    document.getElementById(testForm).addEventListener('submit', function(event) {
-      event.preventDefault();
-      setTimeout(() => {const formData1 = new formData(testForm)
-      document.getElementById("result").textContent = formData1;
-    }, 10
-  );
-    });
-  </script>
-  <p><span id="result"></span></p>
-
   <p id="status"></p>
 
 <script>
