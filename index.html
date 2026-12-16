@@ -33,11 +33,7 @@
   form.addEventListener('submit', e => {
     e.preventDefault();
     status.textContent = "Sending...";
-    const container = getElementById('sheet-form')
-    const dataForPrint = new FormData(form)
-    container.innerHTML = `
-    <p>inner html text</p>
-    `;
+
 
     fetch(scriptURL, { method: 'POST', body: new FormData(form) })
       .then(response => {
