@@ -25,11 +25,13 @@
 
   <form id="testForm"">
     <input type="text" name="Message1" id="Message1">
-    <input type="hidden" name="testHidden" id="testHidden">
+    <!--
+    <input type="hidden" name="testHidden" id="testHidden" value="Fje">
+    -->
     <button type="submit">submit</button>
   </form>
   <script>
-    document.getElementById(testForm).addEventListener('submit', event => {
+    document.getElementById(testForm).addEventListener('submit', function(event) {
       event.preventDefault();
       setTimeout(() => {const formData = new formData(testForm)
       document.getElementById("result").textContent = formData;
