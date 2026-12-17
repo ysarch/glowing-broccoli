@@ -37,12 +37,11 @@
   form.addEventListener('submit', e => {
     e.preventDefault();
     status.textContent = "Sending...";
-
+    document.getElementById(rowTest4).value = img.src;
     const formData = new FormData(form);
     const data = Object.fromEntries(formData.entries());
     document.getElementById("dataForPrint").textContent = JSON.stringify(data, null, 2);
     console.log(data);
-    document.getElementById(rowTest4).value = img.src;
     //console.log(img.src);
 
     fetch(scriptURL, { method: 'POST', body: new FormData(form) })
