@@ -42,10 +42,11 @@
     const data = Object.fromEntries(formData.entries());
     document.getElementById("dataForPrint").textContent = JSON.stringify(data, null, 2);
     console.log(data);
-    console.log(img.src);
+    
 
     fetch(scriptURL, { method: 'POST', body: new FormData(form) })
       .then(response => {
+        console.log(img.src);
         document.getElementById(rowTest4).value = 'img.src';
         status.textContent = "Submitted successfully!";
         form.reset();
