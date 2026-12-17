@@ -47,7 +47,7 @@
     fetch(scriptURL, { method: 'POST', body: new FormData(form) })
       .then(response => {
         console.log(img.src);
-        document.getElementById(rowTest4).value = 'img.src';
+      //  document.getElementById(rowTest4).value = 'img.src';
         status.textContent = "Submitted successfully!";
         form.reset();
       })
