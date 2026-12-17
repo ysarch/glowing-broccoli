@@ -29,7 +29,7 @@
 
 <script>
   const img = document.getElementById('randomImage');
-  console.log(img.src);
+  
   //document.getElementById(rowTest4).value = img.src;
 
  
@@ -46,6 +46,7 @@
     const data = Object.fromEntries(formData.entries());
     document.getElementById("dataForPrint").textContent = JSON.stringify(data, null, 2);
     console.log(data);
+    console.log(img.src);
 
     fetch(scriptURL, { method: 'POST', body: new FormData(form) })
       .then(response => {
