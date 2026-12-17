@@ -33,13 +33,14 @@
 
   form.addEventListener('submit', e => {
     e.preventDefault();
-    const FD = new FormData(form);
     status.textContent = "Sending...";
 
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+    console.log(data);
 
     fetch(scriptURL, { method: 'POST', body: new FormData(form) })
       .then(response => {
-        console.log(FD)
         status.textContent = "Submitted successfully!";
         form.reset();
       })
