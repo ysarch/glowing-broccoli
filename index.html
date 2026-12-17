@@ -30,7 +30,7 @@
 <script>
   const img = document.getElementById('randomImage');
   
-  //document.getElementById(rowTest4).value = img.src;
+  document.getElementById(rowTest4).value = img.src;
 
  
   const scriptURL = 'https://script.google.com/macros/s/AKfycbx_4z5_WG3QxdN9oeYkho9Se5411GigdsrwGG-z83C19d4W6foOHWjSzvIZnZMh39W39A/exec';
@@ -46,7 +46,7 @@
     const data = Object.fromEntries(formData.entries());
     document.getElementById("dataForPrint").textContent = JSON.stringify(data, null, 2);
     console.log(data);
-    console.log(img.src);
+    //console.log(img.src);
 
     fetch(scriptURL, { method: 'POST', body: new FormData(form) })
       .then(response => {
