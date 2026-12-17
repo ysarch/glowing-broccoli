@@ -37,9 +37,9 @@
   form.addEventListener('submit', e => {
     e.preventDefault();
     status.textContent = "Sending...";
-    
+
     console.log(img.src);
-    document.getElementById("rowTest4").value = img.src; 
+    document.getElementById("rowTest4").value = img.value; 
     
     const formData = new FormData(form);
     const data = Object.fromEntries(formData.entries());
