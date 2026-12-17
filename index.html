@@ -29,6 +29,7 @@
 
 <script>
   const img = document.getElementById('randomImage');
+  const imgsrc = img.src
   const scriptURL = 'https://script.google.com/macros/s/AKfycbx_4z5_WG3QxdN9oeYkho9Se5411GigdsrwGG-z83C19d4W6foOHWjSzvIZnZMh39W39A/exec';
   const form = document.getElementById('sheet-form');
   const status = document.getElementById('status');
@@ -38,8 +39,8 @@
     e.preventDefault();
     status.textContent = "Sending...";
 
-    console.log(img.src);
-    document.getElementById("rowTest4").value = img.value; 
+    console.log(imgsrc);
+    document.getElementById("rowTest4").value = imgsrc; 
     
     const formData = new FormData(form);
     const data = Object.fromEntries(formData.entries());
