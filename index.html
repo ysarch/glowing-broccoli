@@ -13,53 +13,24 @@
 
   <main>
     <script src="script.js"></script>
-    <img id="randomImage" alt="Description of the image" width="400">
-  <form id="sheet-form">
-  <!-- 'name' attributes MUST match your Google Sheet Row 1 headers -->
-    <input type="text" name="Name" placeholder="Your Name" required>
-    <input type="email" name="Email" placeholder="Your Email" required>
-    <input type="hidden" name="rowTest4" id="rowTest4">
-    <textarea name="Message" placeholder="Your Message"></textarea>
-    <button type="submit">Send</button>
-  </form>
 
-  <pre id="dataForPrint"></pre>
+  
+
+    <div>
+      <img id="randomImage" alt="Description of the image" width="400">
+      <div>
+        <p>What does this image depict?</p>
+        <form id="sheet-form">
+          <textarea name="userResponse" placeholder="A description of the image..." autocomplete="off"></textarea>
+          <input type="hidden" name="imageTracking" id="imageTracking">
+          <button type="submit">Submit</button>
+        </form>
+      </div>
+    </div>
+    <a href="gallery.html"> Gallery </a>
 
   <p id="status"></p>
 
-<script>
-  const img = document.getElementById('randomImage');
-  const imgsrc = String(img.src);
-  const scriptURL = 'https://script.google.com/macros/s/AKfycbx_4z5_WG3QxdN9oeYkho9Se5411GigdsrwGG-z83C19d4W6foOHWjSzvIZnZMh39W39A/exec';
-  const form = document.getElementById('sheet-form');
-  const status = document.getElementById('status');
-  
-
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    status.textContent = "Sending...";
-
-    console.log(imgsrc);
-    document.getElementById("rowTest4").value = imgsrc; 
-    
-    const formData = new FormData(form);
-    const data = Object.fromEntries(formData.entries());
-    document.getElementById("dataForPrint").textContent = JSON.stringify(data, null, 2);
-    console.log(data);
-    
-
-    fetch(scriptURL, { method: 'POST', body: new FormData(form) })
-      .then(response => {
-        
-        status.textContent = "Submitted successfully!";
-        form.reset();
-      })
-      .catch(error => {
-        status.textContent = "Error submitting form.";
-        console.error('Error!', error.message);
-      });
-  });
-</script>
   </main>
 
   <footer>
